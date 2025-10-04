@@ -1,0 +1,50 @@
+﻿@model IEnumerable<ASP_HW7.Models.Dish>
+@{
+    ViewData["Title"] = "Dishes";
+}
+<h1>Dishes</h1>
+
+<form method="get" class="mb-3">
+    <select name="category" class="form-select w-25 d-inline">
+        <option value="">-- All Categories --</option>
+        @foreach (var cat in ViewBag.Categories as List<ASP_HW7.Models.Category>)
+        {
+            <option value="@cat.Id">@cat.Name</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-primary">Filter</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.ActionLink("Title", "Index", new { sortOrder = ViewData["TitleSortParm"] })</th>
+            <th>Price</th>
+            <th>Restaurant</th>
+            <th>Categories</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var dish in Model)
+        {
+            <tr>
+                <td>@dish.Title</td>
+                <td>$@dish.Price</td>
+                <td>@dish.Restaurant?.Name</td>
+                <td>
+                    @foreach (var dc in dish.DishCategories)
+                    {
+                        <span class="badge bg-info">@dc.Category.Name</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@dish.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@dish.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@dish.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Create" class="btn btn-success">Create New</a>

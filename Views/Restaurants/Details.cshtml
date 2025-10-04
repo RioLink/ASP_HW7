@@ -1,0 +1,25 @@
+﻿@model ASP_HW7.Models.Restaurant
+
+@{
+    ViewData["Title"] = "Restaurant Details";
+}
+
+<h2>Restaurant Details</h2>
+
+<div>
+    <h4>@Model.Name</h4>
+    <p>Address: @Model.Address</p>
+
+    <h5>Dishes</h5>
+    <ul>
+        @foreach (var dish in Model.Dishes)
+        {
+            <li>@dish.Title - @dish.Price.ToString("C")</li>
+        }
+    </ul>
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</p>

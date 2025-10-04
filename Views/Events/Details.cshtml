@@ -1,0 +1,17 @@
+﻿@model ASP_HW7.Models.Event
+@{
+    ViewData["Title"] = "Event Details";
+}
+<h1>Event Details</h1>
+<p><b>Title:</b> @Model.Title</p>
+<p><b>Date:</b> @Model.Date.ToShortDateString()</p>
+<p><b>Location:</b> @Model.Location</p>
+
+<h3>Participants:</h3>
+<ul>
+    @foreach (var ep in Model.EventParticipants)
+    {
+        <li>@ep.Participant.FullName (@ep.Participant.Email)</li>
+    }
+</ul>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

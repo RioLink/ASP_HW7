@@ -1,0 +1,15 @@
+﻿@model ASP_HW7.Models.Order
+@{
+    ViewData["Title"] = "Order Details";
+}
+<h1>Order Details</h1>
+<p><b>Customer:</b> @Model.CustomerName</p>
+<p><b>Date:</b> @Model.OrderDate.ToShortDateString()</p>
+<h3>Products:</h3>
+<ul>
+    @foreach (var op in Model.OrderProducts)
+    {
+        <li>@op.Product.Title (x@op.Quantity) - $@op.Product.Price</li>
+    }
+</ul>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

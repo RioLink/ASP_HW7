@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold mb-4">Welcome to the Management System</h1>
+    <p class="lead mb-5">This project demonstrates three management modules:</p>
+
+    <div class="row justify-content-center g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h4 class="card-title">Orders & Products</h4>
+                    <p class="card-text">View, sort, and manage orders with products.</p>
+                    <a asp-controller="Orders" asp-action="Index" class="btn btn-outline-primary w-100">Go to Orders</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h4 class="card-title">Events & Participants</h4>
+                    <p class="card-text">Browse events and participants with filtering and sorting.</p>
+                    <a asp-controller="Events" asp-action="Index" class="btn btn-outline-success w-100">Go to Events</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h4 class="card-title">Restaurants & Dishes</h4>
+                    <p class="card-text">View restaurants, their dishes, and categories.</p>
+                    <a asp-controller="Restaurants" asp-action="Index" class="btn btn-outline-warning w-100">Go to Restaurants</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

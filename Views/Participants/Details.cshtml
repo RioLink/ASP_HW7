@@ -1,0 +1,25 @@
+﻿@model ASP_HW7.Models.Participant
+
+@{
+    ViewData["Title"] = "Participant Details";
+}
+
+<h2>Participant Details</h2>
+
+<div>
+    <h4>@Model.FullName</h4>
+    <p>Email: @Model.Email</p>
+
+    <h5>Registered Events</h5>
+    <ul>
+        @foreach (var ep in Model.EventParticipants)
+        {
+            <li>@ep.Event.Title (@ep.Event.Date.ToShortDateString())</li>
+        }
+    </ul>
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</p>

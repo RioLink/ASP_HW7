@@ -1,0 +1,17 @@
+﻿@model ASP_HW7.Models.Dish
+@{
+    ViewData["Title"] = "Dish Details";
+}
+<h1>Dish Details</h1>
+<p><b>Title:</b> @Model.Title</p>
+<p><b>Price:</b> $@Model.Price</p>
+<p><b>Restaurant:</b> @Model.Restaurant?.Name</p>
+
+<h3>Categories:</h3>
+<ul>
+    @foreach (var dc in Model.DishCategories)
+    {
+        <li>@dc.Category.Name</li>
+    }
+</ul>
+<a asp-action="Index" class="btn btn-secondary">Back</a>
